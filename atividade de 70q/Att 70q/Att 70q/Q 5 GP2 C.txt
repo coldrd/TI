@@ -1,0 +1,57 @@
+
+
+int main() {
+    double nota1, nota2, media;
+    int aluno = 1;
+
+    printf("========================================\n");
+    printf("       Sistema de Notas da Turma\n");
+    printf("  (Digite 50 na 1ª prova para encerrar)\n");
+    printf("========================================\n");
+
+    while (1) {
+        printf("\nAluno %d\n", aluno);
+
+        // Leitura e validação da nota 1
+        do {
+            printf("  Nota da 1ª prova: ");
+            scanf("%lf", &nota1);
+
+            if (nota1 == 50) {
+                printf("\n----------------------------------------\n");
+                printf("Programa encerrado. %d aluno(s) processado(s).\n", aluno - 1);
+                printf("========================================\n");
+                return 0;
+            }
+
+            if (nota1 < 0 || nota1 > 10)
+                printf("  ❌ Nota inválida! Digite um valor entre 0 e 10.\n");
+
+        } while (nota1 < 0 || nota1 > 10);
+
+        // Leitura e validação da nota 2
+        do {
+            printf("  Nota da 2ª prova: ");
+            scanf("%lf", &nota2);
+
+            if (nota2 < 0 || nota2 > 10)
+                printf("  ❌ Nota inválida! Digite um valor entre 0 e 10.\n");
+
+        } while (nota2 < 0 || nota2 > 10);
+
+        media = (nota1 + nota2) / 2.0;
+
+        printf("  Média: %.2f", media);
+
+        if (media >= 7.0)
+            printf("  → Aprovado\n");
+        else if (media >= 5.0)
+            printf("  → Recuperação\n");
+        else
+            printf("  → Reprovado\n");
+
+        aluno++;
+    }
+
+    return 0;
+}

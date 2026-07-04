@@ -1,0 +1,37 @@
+def eh_par(n):
+    """Retorna True se n for par, False se for ímpar."""
+    return n % 2 == 0
+
+
+def obter_inteiro():
+    """Solicita e valida a entrada do usuário."""
+    while True:
+        entrada = input("Digite um número inteiro: ").strip()
+
+        if not entrada.lstrip('-').isdigit():
+            print("❌ Entrada inválida. Por favor, digite um número inteiro.\n")
+            continue
+
+        return int(entrada)
+
+
+def main():
+    print("=" * 38)
+    print("     Verificador de Par ou Ímpar")
+    print("=" * 38)
+
+    n = obter_inteiro()
+
+    print()
+    if eh_par(n):
+        print(f"✅ {n} é um número PAR.")
+        print(f"   {n} ÷ 2 = {n // 2} (sem resto)")
+    else:
+        print(f"✅ {n} é um número ÍMPAR.")
+        print(f"   {n} ÷ 2 = {n // 2} com resto 1")
+
+    print("=" * 38)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,30 @@
+
+double inflacao_10(double preco) { return preco * 1.10; }
+double inflacao_20(double preco) { return preco * 1.20; }
+
+int main() {
+    double preco, novo_preco;
+    double taxa[2] = {0.10, 0.20};
+
+    // Tabela de funções: índice 0 → < 100 (10%), índice 1 → >= 100 (20%)
+    double (*aplicar[2])(double) = {inflacao_10, inflacao_20};
+
+    printf("========================================\n");
+    printf("      Reajuste de Preço de Produto\n");
+    printf("========================================\n");
+
+    printf("Digite o preço do produto: R$ ");
+    scanf("%lf", &preco);
+
+    // (preco >= 100) retorna 0 ou 1, usado como índice
+    int indice = (preco >= 100);
+
+    novo_preco = aplicar[indice](preco);
+
+    printf("\nPreço original:  R$ %.2f\n", preco);
+    printf("Reajuste:           %.0f%%\n", taxa[indice] * 100);
+    printf("Preço reajustado: R$ %.2f\n", novo_preco);
+    printf("========================================\n");
+
+    return 0;
+}

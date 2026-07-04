@@ -1,0 +1,46 @@
+def fibonacci(n):
+    """Gera os n primeiros termos da sequência de Fibonacci."""
+    if n <= 0:
+        return []
+    elif n == 1:
+        return [0]
+    
+    sequencia = [0, 1]
+    for _ in range(2, n):
+        proximo = sequencia[-1] + sequencia[-2]
+        sequencia.append(proximo)
+    
+    return sequencia
+
+
+def main():
+    print("=" * 40)
+    print("   Gerador da Sequência de Fibonacci")
+    print("=" * 40)
+
+    while True:
+        entrada = input("\nDigite o número de termos (n > 0): ")
+        
+        if not entrada.strip().lstrip('-').isdigit():
+            print("❌ Entrada inválida. Por favor, digite um número inteiro.")
+            continue
+        
+        n = int(entrada)
+        
+        if n <= 0:
+            print("❌ O número de termos deve ser maior que zero.")
+            continue
+        
+        break
+
+    sequencia = fibonacci(n)
+
+    print(f"\n✅ Os {n} primeiros termos da sequência de Fibonacci são:\n")
+    print(" → ".join(str(x) for x in sequencia))
+    print(f"\nTotal de termos: {len(sequencia)}")
+    print(f"Último termo:    {sequencia[-1]}")
+    print("=" * 40)
+
+
+if __name__ == "__main__":
+    main()

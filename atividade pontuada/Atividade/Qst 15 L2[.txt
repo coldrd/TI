@@ -1,0 +1,60 @@
+import math
+
+
+def eh_primo(n):
+    """Verifica se n é um número primo."""
+    if n < 2:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+
+    # Testa divisores ímpares até a raiz quadrada de n
+    for i in range(3, math.isqrt(n) + 1, 2):
+        if n % i == 0:
+            return False
+
+    return True
+
+
+def obter_inteiro():
+    """Solicita e valida a entrada do usuário."""
+    while True:
+        entrada = input("Digite um número inteiro: ").strip()
+
+        if not entrada.lstrip('-').isdigit():
+            print("❌ Entrada inválida. Por favor, digite um número inteiro.\n")
+            continue
+
+        return int(entrada)
+
+
+def main():
+    print("=" * 42)
+    print("       Verificador de Números Primos")
+    print("=" * 42)
+
+    n = obter_inteiro()
+    primo = eh_primo(n)
+
+    print()
+    if primo:
+        print(f"✅ {n} É um número primo.")
+        print(f"   Divisível apenas por 1 e por {n}.")
+    else:
+        print(f"❌ {n} NÃO é um número primo.")
+        if n < 2:
+            print(f"   Números menores que 2 não são primos por definição.")
+        else:
+            # Encontra o menor divisor para explicar o motivo
+            for i in range(2, math.isqrt(n) + 1):
+                if n % i == 0:
+                    print(f"   Por exemplo: {n} ÷ {i} = {n // i}")
+                    break
+
+    print("=" * 42)
+
+
+if __name__ == "__main__":
+    main()

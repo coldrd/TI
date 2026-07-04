@@ -1,0 +1,33 @@
+
+
+int main() {
+    double valor, maior, menor;
+    int i;
+
+    printf("========================================\n");
+    printf("      Maior e Menor de 10 Valores\n");
+    printf("========================================\n");
+
+    printf("\nDigite o valor 1: ");
+    scanf("%lf", &valor);
+    maior = valor;
+    menor = valor;
+
+    for (i = 2; i <= 10; i++) {
+        printf("Digite o valor %d: ", i);
+        scanf("%lf", &valor);
+
+        if (valor > maior)
+            maior = valor;
+
+        if (valor < menor)
+            menor = valor;
+    }
+
+    printf("\n----------------------------------------\n");
+    printf("Maior valor: %.2f\n", maior);
+    printf("Menor valor: %.2f\n", menor);
+    printf("========================================\n");
+
+    return 0;
+}

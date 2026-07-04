@@ -1,0 +1,33 @@
+
+int main() {
+    float nota1, nota2, media;
+
+    printf("========================================\n");
+    printf("       Sistema de Avaliação Escolar\n");
+    printf("========================================\n");
+
+    printf("Digite a nota da 1ª avaliação: ");
+    scanf("%f", &nota1);
+
+    printf("Digite a nota da 2ª avaliação: ");
+    scanf("%f", &nota2);
+
+    media = (nota1 + nota2) / 2.0;
+
+    printf("\nMédia calculada: %.2f\n", media);
+    printf("----------------------------------------\n");
+
+    if (media == 10) {
+        printf("✓ Situação: Aprovado com distinção\n");
+    } else if (media >= 7) {
+        printf("✓ Situação: Aprovado\n");
+    } else if (media >= 3) {
+        printf("✓ Situação: Exame\n");
+    } else {
+        printf("✓ Situação: Reprovado\n");
+    }
+
+    printf("========================================\n");
+
+    return 0;
+}

@@ -1,0 +1,38 @@
+
+int main() {
+    double a, b;
+
+    printf("========================================\n");
+    printf("        Calculadora de Operações\n");
+    printf("========================================\n");
+
+    printf("Digite o 1º número: ");
+    scanf("%lf", &a);
+
+    printf("Digite o 2º número: ");
+    scanf("%lf", &b);
+
+    printf("\n--- Resultados ---\n\n");
+
+    // a) Soma
+    printf("a) Soma:                        %.4f\n", a + b);
+
+    // b) Produto do primeiro pelo quadrado do segundo
+    printf("b) Produto de A por B²:         %.4f\n", a * (b * b));
+
+    // c) Quadrado do primeiro número
+    printf("c) Quadrado de A:               %.4f\n", a * a);
+
+    // d) Raiz quadrada da soma dos quadrados
+    printf("d) Raiz quadrada de (A² + B²):  %.4f\n", sqrt(a * a + b * b));
+
+    // e) Seno da diferença do primeiro pelo segundo
+    printf("e) Seno de (A - B):             %.4f\n", sin(a - b));
+
+    // f) Módulo (valor absoluto) do primeiro número
+    printf("f) Módulo de A:                 %.4f\n", fabs(a));
+
+    printf("\n========================================\n");
+
+    return 0;
+}

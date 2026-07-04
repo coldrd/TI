@@ -1,0 +1,56 @@
+
+
+int main() {
+    double a, b, resultado;
+    char operador;
+
+    printf("========================================\n");
+    printf("           Calculadora Simples\n");
+    printf("========================================\n");
+
+    printf("Digite o 1º valor:  ");
+    scanf("%lf", &a);
+
+    printf("Digite o operador (+, -, *, /): ");
+    scanf(" %c", &operador);
+
+    printf("Digite o 2º valor:  ");
+    scanf("%lf", &b);
+
+    printf("\n--- Resultado ---\n\n");
+
+    switch (operador) {
+        case '+':
+            resultado = a + b;
+            printf("%.4f + %.4f = %.4f\n", a, b, resultado);
+            break;
+
+        case '-':
+            resultado = a - b;
+            printf("%.4f - %.4f = %.4f\n", a, b, resultado);
+            break;
+
+        case '*':
+            resultado = a * b;
+            printf("%.4f * %.4f = %.4f\n", a, b, resultado);
+            break;
+
+        case '/':
+            if (b == 0) {
+                printf("Erro: divisão por zero não é permitida.\n");
+            } else {
+                resultado = a / b;
+                printf("%.4f / %.4f = %.4f\n", a, b, resultado);
+            }
+            break;
+
+        default:
+            printf("Erro: operador '%c' inválido.\n", operador);
+            printf("Use apenas: + - * /\n");
+            break;
+    }
+
+    printf("\n========================================\n");
+
+    return 0;
+}
